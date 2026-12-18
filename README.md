@@ -1,4 +1,4 @@
-# Compy
+# TrueRig
 
 **The PC optimizer that shows its receipts.**
 
