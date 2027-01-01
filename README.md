@@ -1,106 +1,65 @@
-# TrueRig
+# PCDiff
 
-**The PC optimizer that shows its receipts.**
+**Find out what changed on your PC and what to try next.**
 
-Compy reads your PC's hardware and recommends safe, reversible Windows optimizations in plain
-English. Every change it applies is snapshotted first, so it can be rolled back.
+PCDiff looks at your hardware, recent changes and game sessions. It explains what it found, how certain it is and what you can try. This is a test build. A suggested cause can be wrong.
 
-**[⬇ Download the latest release](https://github.com/Pootytxng/compy-releases/releases/latest)**
+[View the latest tester release](https://github.com/Pootytxng/compy-releases/releases/latest) · [Report a problem](https://github.com/Pootytxng/compy-releases/issues)
 
-> This repository hosts Compy's installers and update manifest. **The source for this software is
-> closed.** Bug reports and feature requests are welcome in
-> [Issues](https://github.com/Pootytxng/compy-releases/issues).
+This repository hosts installers and the update manifest. The app's source is closed. You may still see Compy or TrueRig in older links, program files and data folders.
 
----
+## Install on Windows
 
-## What it does
+Use 64-bit Windows 10 or 11. Setup needs Microsoft Edge WebView2 and may need an internet connection to install it.
 
-- **Reads your actual hardware** — CPU, GPU, memory, storage and network adapter — and tailors its
-  recommendations to the machine in front of it, rather than applying a generic checklist.
-- **Explains every recommendation in plain English**, including what it changes and why.
-- **Snapshots before it changes anything.** Every applied change writes a receipt, and every receipt
-  can be rolled back from inside the app.
-- **Finds leftovers from other people's tweak guides** — including settings a "disable X for FPS"
-  guide changed and never put back — and tells you what it found.
-- **Tells you when it has nothing useful to say.** If a reading is unavailable on your hardware,
-  Compy says so instead of guessing.
+1. Open the release you intend to install and check its version. Choose the Windows setup file listed under **Assets**. `latest.json` is for the updater.
+2. Verify the file against the SHA-256 digest for **that exact asset and version** before running it. Stop if the digest differs or you cannot verify the source.
+3. For v0.9.37, setup installs PCDiff for the machine and asks for administrator permission. This tester installer lacks a Windows publisher signature. A matching hash alone does not establish who published it.
+4. Start **PCDiff** from the Start menu.
 
-## What it will never do
+### Verify your file
 
-These are design constraints enforced in the code, not promises in a README:
-
-- **No kernel driver.** Compy installs no driver and requires none.
-- **No game injection.** Nothing is injected into any running game. FPS is read from outside the
-  game; the overlay is a separate window (borderless/windowed only). That is the anti-cheat design.
-  It is not a promise that a given anti-cheat will never notice an overlay or event tracing.
-- **No upload of your PC.** Hardware, sessions, and the Trust Ledger stay on your disk. Compy does
-  make **one automatic network call:** a signed update check against this repository (see
-  **Updates**). That request carries none of your data. GitHub still sees ordinary connection
-  metadata such as your IP, under GitHub's terms. You can switch the check off in
-  Settings → About. Full wording is in the [Privacy Policy](https://compy-bd6.pages.dev/privacy.html).
-- **It will not touch your security.** Windows Defender, the Windows Firewall, the Security Health
-  service, Windows Update and the Base Filtering Engine can never be suspended or disabled by Compy.
-  That boundary is enforced by a test that names each of those services individually.
-- **No irreversible changes.** If Compy cannot describe how to undo something, it does not do it.
-
-## Install
-
-1. Download `Compy_<version>_x64-setup.exe` from the
-   [latest release](https://github.com/Pootytxng/compy-releases/releases/latest).
-2. Run it. Compy installs for the current user only — **no administrator prompt at install time.**
-3. Launch Compy from the Start menu.
-
-Compy asks for administrator permission only at the moment it applies a change that genuinely needs
-it, and it tells you which change that is.
-
-### Requirements
-
-- Windows 10 (64-bit) or Windows 11
-- The Microsoft Edge WebView2 runtime. It ships with current Windows; if it is missing, the installer
-  fetches it from Microsoft during setup, which needs a working internet connection.
-
-### A note on the SmartScreen warning
-
-Compy's installer is **not yet code-signed**, so Windows SmartScreen may warn you that the publisher
-is unknown. That warning is about the absence of a paid certificate, not about anything found in the
-file. You can verify the download yourself before running it:
+Open PowerShell in the folder containing the download. For [v0.9.37](https://github.com/Pootytxng/truerig-releases/releases/tag/v0.9.37) only, run
 
 ```powershell
-Get-FileHash .\Compy_0.9.26_x64-setup.exe -Algorithm SHA256
+Get-FileHash -LiteralPath '.\PCDiff_0.9.37_x64-setup.exe' -Algorithm SHA256
 ```
 
-`v0.9.26` should return
-`4B72D68120F2A2601D87B814ACCDB25C0E18B20AA79ADB63C9040BF9A9294E98`. Each release lists its own
-hash on its release page.
+The expected SHA-256 for that file is
+`916C7C02452FA851224FAADA77560D5629C1D7EE92AFE066F9D97A0144FB1DA5`.
 
-## Updates
+<details>
+<summary>Historical example for v0.9.26 only</summary>
 
-Compy checks this repository for a newer version when it starts, and about every four hours while it
-stays open. The check fetches `latest.json` from GitHub (`github.com`, then GitHub's release-asset
-host). It sends no hardware inventory, sessions, or settings.
+The v0.9.26 asset was named `Compy_0.9.26_x64-setup.exe`. Its SHA-256 was
+`4B72D68120F2A2601D87B814ACCDB25C0E18B20AA79ADB63C9040BF9A9294E98`.
+Keep the original filename when checking an older download. Other versions have different hashes.
 
-**Nothing downloads until you choose Update now.** The installer must then verify against the public
-key built into Compy. That signature is Compy's own updater key, **not** a Windows Authenticode
-publisher certificate — SmartScreen will still warn until the installer is code-signed.
+</details>
 
-Turn automatic checks off in **Settings → About**. **Check now** in the same row runs a single check
-when you ask. Turning checks off never weakens signature verification.
+## How PCDiff works
 
-## Uninstall
+- It reads hardware and Windows information and explains recommendations in plain English.
+- It records changes so you can review them and use Undo where available. A recorded action alone does not prove recovery. Check the result before taking another step.
+- It installs no kernel driver and does not inject into games. The overlay is a separate window for windowed or borderless games. Anti-cheat compatibility can vary.
 
-Settings → Apps → Installed apps → **Compy** → Uninstall. Or run the uninstaller from
-`%LOCALAPPDATA%\Compy`.
+## Updates and privacy
 
-Rolling back changes and uninstalling are separate things: **roll back your applied changes from
-inside Compy before uninstalling** if you want the machine returned to how it was. History stays in
-`%APPDATA%\Compy` by design so rollback records survive a reinstall. Delete that folder yourself if
-you want everything gone.
+In v0.9.37, **Settings → About** lets you turn automatic update checks off or choose **Check now**. PCDiff checks GitHub for `latest.json`. GitHub receives ordinary connection information such as your IP address. The check does not include your hardware inventory, sessions or settings.
+
+Choose **Update now** to download an update. PCDiff checks the update signature using its built-in key. This check is separate from Windows publisher verification. See the [Privacy Policy](https://compy-bd6.pages.dev/privacy.html).
+
+## Uninstall and keep your history
+
+If you want to undo changes, review them in the app first, use Undo where appropriate and check the results. Uninstalling the app does not reverse Windows changes.
+
+For v0.9.37, use **Settings → Uninstall PCDiff** in the app or find **PCDiff** in Windows Settings under **Apps** and choose **Uninstall**. Older installations may show **TrueRig** or **Compy**. Use the entry for the version you actually installed.
+
+The normal v0.9.37 data folder is still `%APPDATA%\TrueRig`. Older versions may have used `%APPDATA%\Compy`. These folders can hold history and Undo records. Keep them in place. Use **Settings → Your data** to review what the app stores.
 
 ## Reporting a problem
 
-Open an [issue](https://github.com/Pootytxng/compy-releases/issues). Please include your Compy
-version, your Windows version, and what you expected to happen. Compy can export a diagnostics
-bundle for you from Settings — it never attaches anything to a report without you seeing it first.
+Include your PCDiff version, Windows version, the screen you were on and what you expected. Leave private information out of [public issues](https://github.com/Pootytxng/compy-releases/issues). You can also use **Feedback & help** in Settings. Opening an email draft does not send it. Review the message and any attachments before sending it to `truerigsupport@gmail.com`.
 
 ## Legal
 
@@ -108,3 +67,4 @@ bundle for you from Settings — it never attaches anything to a report without 
 - [Privacy Policy](https://compy-bd6.pages.dev/privacy.html)
 
 Compy is proprietary software. © 2026 Pootytxng. All rights reserved.
+
