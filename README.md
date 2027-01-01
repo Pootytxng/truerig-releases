@@ -66,5 +66,5 @@ Include your PCDiff version, Windows version, the screen you were on and what yo
 - [End User Licence Agreement](https://compy-bd6.pages.dev/eula.html)
 - [Privacy Policy](https://compy-bd6.pages.dev/privacy.html)
 
-Compy is proprietary software. © 2026 Pootytxng. All rights reserved.
+PCDiff is proprietary software. © 2026 Pootytxng. All rights reserved.
 
